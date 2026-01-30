@@ -1,74 +1,65 @@
 /**
  *
- * Custom Devices 1.0.0
+ * Custom Devices 2.0.0
  * Для отслеживания текущего размера экрана устройства и добавления соответствующих CSS-классов на элемент <body>
  *
  * https://github.com/mihail-174/custom_devices
  *
  * Copyright 2023 Mihail Pridannikov
  *
- * Released on: 2023
+ * Released on: 2024
  *
  */
 
+window.rangeDevices = {
+    "mobile-s": {
+        name: 'mobile-s',
+        value: 479,
+    },
+    "mobile": {
+        name: 'mobile',
+        value: 767,
+    },
+    "tablet": {
+        name: 'tablet',
+        value: 1023,
+    },
+    "laptop": {
+        name: 'laptop',
+        value: 1279,
+    },
+    "desktop": {
+        name: 'desktop',
+        value: 1920,
+    }
+};
+
 const CustomDevices = function(settings) {
-    const SETTINGS = [
-        {
-            name: 'mobile-xsm',
-            value: 479,
-        },
-        {
-            name: 'mobile-sm',
-            value: 539,
-        },
-        {
-            name: 'mobile-md',
-            value: 639,
-        },
-        {
-            name: 'mobile',
-            value: 767,
-        },
-        {
-            name: 'tablet',
-            value: 1023,
-        },
-        {
-            name: 'laptop',
-            value: 1279,
-        },
-        {
-            name: 'desktop',
-            value: 1599,
-        },
-        {
-            name: 'desktop-lg',
-            value: 1920,
-        },
-    ]
-    let data = (typeof settings === 'undefined' || !settings.length) ? SETTINGS : settings;
+    rangeDevices = (typeof settings === 'undefined') ? rangeDevices : settings;
+    let data = rangeDevices;
     this.init = function () {
-        data.map((item, index) => {
+        Object.values(data).map((item, index) => {
             let prev = this.getPrevBreakpoint(index),
-                current = this.getCurrentBreakpoint(item, index);
+                current = this.getCurrentBreakpoint(index, item);
             // console.log(`${prev+1} — ${current}`)
             if (document.body.offsetWidth > prev && (current > 0 ? document.body.offsetWidth <= current : prev)) {
                 this.addingClass(item);
             }
-        })
+        });
         window.addEventListener('resize', e => {
             this.handlerResizeWindow();
         }, true);
     }
     this.handlerResizeWindow = function () {
         this.removingClass();
-        data.map((item, index) => {
+        Object.values(data).map((item, index) => {
             let prev = this.getPrevBreakpoint(index),
-                current = this.getCurrentBreakpoint(item, index);
+                current = this.getCurrentBreakpoint(index, item);
+            // console.log(`${prev+1} — ${current}`)
             if (document.body.offsetWidth > prev && (current > 0 ? document.body.offsetWidth <= current : prev)) {
                 this.addingClass(item);
             }
-        })
+        });
     }
     this.addingClass = function (item) {
         document.body.classList.add(`js-device-${item.name}`);
@@ -77,10 +68,10 @@ const CustomDevices = function(settings) {
         document.body.classList.remove(...[...document.body.classList].filter(n => n.startsWith('js-device-')));
     }
     this.getPrevBreakpoint = function (index) {
-        return index === 0 ? 0 : SETTINGS[index-1].value;
+        return index === 0 ? 0 : data[Object.keys(data)[index-1]].value;
     }
-    this.getCurrentBreakpoint = function (item, index) {
-        return (index === SETTINGS.length-1) ? 0 : item.value;
+    this.getCurrentBreakpoint = function (index, item) {
+        return (index === Object.keys(data).length-1) ? 0 : item.value;
     }
     this.init();
 }
