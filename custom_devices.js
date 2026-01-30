@@ -1,13 +1,14 @@
 /**
  *
- * Custom Devices 1.0.0
+ * Custom Devices
  * Для отслеживания текущего размера экрана устройства и добавления соответствующих CSS-классов на элемент <body>
  *
- * https://github.com/mihail-174/custom_devices
- *
- * Copyright 2023 Mihail Pridannikov
- *
- * Released on: 2023
+ * @author      Mihail Pridannikov
+ * @copyright   2023-2026, Mihail Pridannikov
+ * @license MIT
+ * @version     1.0.0
+ * @release     2023
+ * @link        https://github.com/mihail-174/custom_devices
  *
  */
 
